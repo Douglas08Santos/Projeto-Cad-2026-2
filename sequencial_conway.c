@@ -96,15 +96,16 @@ int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabul
 
 
 int main(int argc, char const *argv[]) {
+    // É matriz quadrada, o numero de linhas é o mesmo das colunas.
     if (argc < 5) {
-        fprintf(stderr, "Uso: %s <arquivo_padrao.txt> [LINHAS] [COLUNAS] [max_geracoes]\n", argv[0]);
+        fprintf(stderr, "Uso: %s <arquivo_padrao.txt> [LINHAS] [max_geracoes]\n", argv[0]);
         return EXIT_FAILURE;
     }
 
-    char *labels[] = {"arquivo entrada", "número de linhas:", "número de colunas", "número de gerações"};
+    char *labels[] = {"arquivo entrada", "número de linhas:", "número de gerações"};
     const char *arquivo_entrada = argv[1];
     int LINHAS = atoi(argv[2]);
-    int COLUNAS = atoi(argv[3]);
+    int COLUNAS = atoi(argv[2]);
     int max_geracoes = (argc >= 5) ? atoi(argv[4]) : 20;
 
    

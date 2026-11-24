@@ -1,0 +1,6 @@
+# R-pentomino (centralizado em 20x20)
+9 10
+9 11
+10 9
+10 10
+11 10
