@@ -1,245 +1,152 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h> // adicionar o sleeps só para visualização
+#include <unistd.h>
 
-#define LINHAS 20
-#define COLUNAS 20
+// #define LINHAS 20
+// #define COLUNAS 20
 
-void imprimir_tabuleiro(int tabuleiro[LINHAS][COLUNAS], int contador){
+void imprimir_tabuleiro(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], int contador) {
     printf("\nGeracao %d\n", contador);
-
-    for (int i = 0; i < LINHAS; i++)
-    {
-        for (int j = 0; j < COLUNAS; j++)
-        {
-            if (tabuleiro[i][j] == 0)
-            {
-                printf(". ");
-            }else
-            {
-                printf("o ");
-            }
+    for (int i = 0; i < LINHAS; i++) {
+        for (int j = 0; j < COLUNAS; j++) {
+            printf("%c ", tabuleiro[i][j] == 0 ? '.' : 'o');
         }
         printf("\n");
-        
     }
     printf("\n");
-    
 }
-/**
- * @brief Cada célula pode estar viva (1) ou morta (0)
- * 
- *  É considerado as oito células vizinhas.
- *          . . .
- *          . + .
- *          . . . 
- *  - Célula morta com exatamente 3 vizinhos vivos = Vive
- *  - Célula viva com menos de 2 vizinhos vivos = Morre (isolada)
- *  - Célula viva com mais de 3 vizinhos vivos = Morre (muita gente)
- *  - Célula viva com dois ou três vizinhos vivos = Vive
- * @param tabuleiro 
- * @param linha 
- * @param coluna 
- * @return int 
- */
-int calcular_vizinhos(int tabuleiro[LINHAS][COLUNAS], int linha, int coluna){
+
+int calcular_vizinhos(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], int linha, int coluna) {
     int vizinhos_vivos = 0;
 
-    // linhas de cima até embaixo (-1,) a (1,)
-    for (int l = -1; l <= 1; l++)
-    {
-        // colunas da esquerda até a direita (,-1) a (, 1)
-        for (int c = -1; c <= 1; c++)
-        {
-            // Não é contado a propria celula (0, 0)
-            if (l == 0 && c == 0)
-            {
-                continue;
-            }
+    for (int l = -1; l <= 1; l++) {
+        for (int c = -1; c <= 1; c++) {
+            if (l == 0 && c == 0) continue;
 
             int nova_linha = linha + l;
             int nova_coluna = coluna + c;
 
-            // Verificar se a nova_linha e nova_coluna está dentro do tabuleiro
             if (nova_linha >= 0 && nova_linha < LINHAS && 
-                nova_coluna >= 0 && nova_coluna < COLUNAS)
-            {
-                // como os vivos valem 1, é só somar o que aparecer
+                nova_coluna >= 0 && nova_coluna < COLUNAS) {
                 vizinhos_vivos += tabuleiro[nova_linha][nova_coluna];
             }
-                        
         }
-        
     }
-
     return vizinhos_vivos;
-    
 }
 
-int calcular_vida(int atual[LINHAS][COLUNAS], int proximo[LINHAS][COLUNAS]){
-    
-    // flag para sinalizar mudança entre os tabuleiros
+int calcular_vida(int LINHAS, int COLUNAS, int atual[LINHAS][COLUNAS], int proximo[LINHAS][COLUNAS]) {
     int flag = 0;
     
-    for (int i = 0; i < LINHAS; i++)
-    {
-        for (int j = 0; j < COLUNAS; j++)
-        {
+    for (int i = 0; i < LINHAS; i++) {
+        for (int j = 0; j < COLUNAS; j++) {
             int celula = atual[i][j];
-            int n_vizinhos = calcular_vizinhos(atual, i, j);
+            int n_vizinhos = calcular_vizinhos(LINHAS, COLUNAS, atual, i, j);
 
-            /**
-             *  - Célula morta com exatamente 3 vizinhos vivos = Vive
-             *  - Célula viva com menos de 2 vizinhos vivos = Morre (isolada)
-             *  - Célula viva com mais de 3 vizinhos vivos = Morre (muita gente)
-             *  - Célula viva com dois ou três vizinhos vivos = Vive
-             */
-
-            // Se está viva
-            if (celula == 1)
-            {
-                // Célula viva com menos de 2 vizinhos vivos = Morre
-                // Célula viva com mais de 3 vizinhos vivos = Morre
-                if (n_vizinhos < 2 || n_vizinhos > 3)
-                {
-                    proximo[i][j] = 0;
-                }
-
-                if (n_vizinhos == 3 || n_vizinhos == 2)
-                {
-                    proximo[i][j] = 1;
-                }                
-            } else // Se está morta; celula == 0
-            {
-                if (n_vizinhos == 3)
-                {
-                    // Célula morta com exatamente 3 vizinhos vivos = Vive
-                    proximo[i][j] = 1;
-                }else{
-
-                    proximo[i][j] = 0;
-                }
-                
+            if (celula == 1) {
+                proximo[i][j] = (n_vizinhos == 2 || n_vizinhos == 3) ? 1 : 0;
+            } else {
+                proximo[i][j] = (n_vizinhos == 3) ? 1 : 0;
             }
-            
-            if (proximo[i][j] != atual[i][j])
-            {
+            if (proximo[i][j] != atual[i][j]) {
                 flag = 1;
             }
-        
         }
-        
+    }
+    return flag;
+}
+
+/**
+ * @brief Lê coordenadas (linha coluna) de células vivas a partir de um arquivo.
+ * Ignora linhas vazias ou iniciadas com '#'.
+ */
+int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS]) {
+    FILE *arquivo = fopen(nome_arquivo, "r");
+    if (arquivo == NULL) {
+        perror("Erro ao abrir o arquivo de padrao");
+        return 0;
     }
 
-    return flag;
-    
+    char linha_txt[128];
+    int lin, col;
+    int num_linha = 0;
+
+    while (fgets(linha_txt, sizeof(linha_txt), arquivo) != NULL) {
+        num_linha++;
+        
+        // Ignora comentários (#) e linhas em branco
+        if (linha_txt[0] == '#' || linha_txt[0] == '\n' || linha_txt[0] == '\r') {
+            continue;
+        }
+
+        if (sscanf(linha_txt, "%d %d", &lin, &col) == 2) {
+            if (lin >= 0 && lin < LINHAS && col >= 0 && col < COLUNAS) {
+                tabuleiro[lin][col] = 1;
+            } else {
+                fprintf(stderr, "Aviso (linha %d): coordenada (%d, %d) fora dos limites (%dx%d).\n", 
+                        num_linha, lin, col, LINHAS, COLUNAS);
+            }
+        }
+    }
+
+    fclose(arquivo);
+    return 1;
 }
-int main(int argc, char const *argv[])
-{
-    int max_geracoes = 20;
-
-    /* Dois tabuleiros, uma para o estado atual das celulas e outro para a geração.*/
-    int tabuleiro_atual[LINHAS][COLUNAS] = {0};
-    int tabuleiro_seguinte[LINHAS][COLUNAS] = {0};
-
-    /*Padrão inicial; colocar @todo: colocar inserção de arquivo??*/
-    int i = 1;
-    // Padrao inicial: planador (glider)
-    // tabuleiro_atual[i][i + 1] = 1;
-    // tabuleiro_atual[i + 1][i + 2] = 1;
-    // tabuleiro_atual[i + 2][i] = 1;
-    // tabuleiro_atual[i + 2][i + 1] = 1;
-    // tabuleiro_atual[i + 2][i + 2] = 1;
-
-    // Padrão whatsapp
-    tabuleiro_atual[3][5] = 1;
-    tabuleiro_atual[3][6] = 1;
-    tabuleiro_atual[3][7] = 1;
-    tabuleiro_atual[3][11] = 1;
-    tabuleiro_atual[3][12] = 1;
-    tabuleiro_atual[3][13] = 1;
-
-    tabuleiro_atual[5][3] = 1;
-    tabuleiro_atual[5][8] = 1;
-    tabuleiro_atual[5][10] = 1;
-    tabuleiro_atual[5][15] = 1;
-
-    tabuleiro_atual[6][3] = 1;
-    tabuleiro_atual[6][8] = 1;
-    tabuleiro_atual[6][10] = 1;
-    tabuleiro_atual[6][15] = 1;
-
-    tabuleiro_atual[7][3] = 1;
-    tabuleiro_atual[7][8] = 1;
-    tabuleiro_atual[7][10] = 1;
-    tabuleiro_atual[7][15] = 1;
-
-    tabuleiro_atual[8][5] = 1;
-    tabuleiro_atual[8][6] = 1;
-    tabuleiro_atual[8][7] = 1;
-    tabuleiro_atual[8][11] = 1;
-    tabuleiro_atual[8][12] = 1;
-    tabuleiro_atual[8][13] = 1;
-
-    tabuleiro_atual[10][5] = 1;
-    tabuleiro_atual[10][6] = 1;
-    tabuleiro_atual[10][7] = 1;
-    tabuleiro_atual[10][11] = 1;
-    tabuleiro_atual[10][12] = 1;
-    tabuleiro_atual[10][13] = 1;
-
-    tabuleiro_atual[11][3] = 1;
-    tabuleiro_atual[11][8] = 1;
-    tabuleiro_atual[11][10] = 1;
-    tabuleiro_atual[11][15] = 1;
-
-    tabuleiro_atual[12][3] = 1;
-    tabuleiro_atual[12][8] = 1;
-    tabuleiro_atual[12][10] = 1;
-    tabuleiro_atual[12][15] = 1;
-
-    tabuleiro_atual[13][3] = 1;
-    tabuleiro_atual[13][8] = 1;
-    tabuleiro_atual[13][10] = 1;
-    tabuleiro_atual[13][15] = 1;
-
-    tabuleiro_atual[15][5] = 1;
-    tabuleiro_atual[15][6] = 1;
-    tabuleiro_atual[15][7] = 1;
-    tabuleiro_atual[15][11] = 1;
-    tabuleiro_atual[15][12] = 1;
-    tabuleiro_atual[15][13] = 1;
 
 
-    imprimir_tabuleiro(tabuleiro_atual, 0);
+int main(int argc, char const *argv[]) {
+    if (argc < 5) {
+        fprintf(stderr, "Uso: %s <arquivo_padrao.txt> [LINHAS] [COLUNAS] [max_geracoes]\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    char *labels[] = {"arquivo entrada", "número de linhas:", "número de colunas", "número de gerações"};
+    const char *arquivo_entrada = argv[1];
+    int LINHAS = atoi(argv[2]);
+    int COLUNAS = atoi(argv[3]);
+    int max_geracoes = (argc >= 5) ? atoi(argv[4]) : 20;
+
+   
+    for (int i = 0; i < argc; i++)
+    {
+        printf("%s - %s\n", labels[i], argv[i]);
+    }
+  
+    int tabuleiro_atual[LINHAS][COLUNAS];
+    int tabuleiro_seguinte[LINHAS][COLUNAS];
+
+    for (int i = 0; i < LINHAS; i++) {
+        for (int j = 0; j < COLUNAS; j++) {
+            tabuleiro_atual[i][j] = 0;
+            tabuleiro_seguinte[i][j] = 0;
+        }
+    }
+
+    if (!carregar_padrao(arquivo_entrada, LINHAS, COLUNAS, tabuleiro_atual)) {
+        return EXIT_FAILURE;
+    }
+
+    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
 
     int contador = 0;
+    for (int i = 0; i < max_geracoes; i++) {
+        int flag = calcular_vida(LINHAS, COLUNAS, tabuleiro_atual, tabuleiro_seguinte);
+        contador++;
 
-    for (int i = 0; i < max_geracoes; i++)
-    {
-       int flag = calcular_vida(tabuleiro_atual, tabuleiro_seguinte);
-       contador++;
-
-        /* Copia o resultado para o tabuleiro atual. */
         memcpy(tabuleiro_atual, tabuleiro_seguinte, sizeof(tabuleiro_atual));
 
-        imprimir_tabuleiro(tabuleiro_atual, contador);
+        imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
         sleep(1);
 
-        if (flag == 0)
-        {
-            printf("\nExecução parada: o tabuleiro não mudou na geracao %d\n", contador);
+        if (flag == 0) {
+            printf("\nExecucao parada: o tabuleiro nao mudou na geracao %d\n", contador);
             break;
         }
-
-        
-        
     }
 
-    if (contador == max_geracoes)
-    {
-        printf("Limite de %d geracoes atingindo.\n", max_geracoes);
+    if (contador == max_geracoes) {
+        printf("Limite de %d geracoes atingido.\n", max_geracoes);
     }
 
     return 0;
