@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <omp.h>
 
 /**
@@ -9,7 +8,7 @@
  */
 void inicializar_padrao_random(int LINHAS, int COLUNAS, 
     int *tabuleiro, unsigned int seed, double densidade){
-    
+    srand(seed);
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
@@ -18,9 +17,7 @@ void inicializar_padrao_random(int LINHAS, int COLUNAS,
             double r = (double) rand() / (double) RAND_MAX;
             tabuleiro[idx] = (r < densidade) ? 1 : 0;
         }
-        
     }
-
 }
 
 void imprimir_tabuleiro(int LINHAS, int COLUNAS, int *tabuleiro, int contador) {
@@ -220,5 +217,7 @@ int main(int argc, char const *argv[]) {
     printf("Celulas vivas (Inicial -> Final): %lld -> %lld\n", num_vivas_inicio, num_vivas_fim);
     printf("Tempo total: %.6f segundos\n", fim - inicio);
 
+    free(tabuleiro_atual);
+    free(tabuleiro_seguinte);
     return 0;
 }   
