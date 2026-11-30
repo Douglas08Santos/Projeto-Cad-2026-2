@@ -1,12 +1,50 @@
+-----------------------------------------------
+CONWAY - SEQUENCIAL
+Nó de execução: r2n00.npad.internal
+Data: seg nov 30 13:11:52 -03 2026
+Sucesso na compilação
+Iniciando execução
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 2048
 Modo: gerador randomico
 Seed: 42
 Densidade: 0.35
-executavel: ./sequencial
-numero de linhas: 2048
-numero de geracoes 500
+Executavel: ./sequencial_conway
+Numero de linhas: 2048
+Numero de geracoes: 500
 Limite de 500 geracoes atingido.
-Estado Final
 ----------------------  SEQUENCIAL ----------------------
 Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
 Celulas vivas (Inicial -> Final): 1467708 -> 226285
-Tempo total: 106.290857 segundos
+Tempo total: 11.639297 segundos
++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 4096
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+executavel: ./sequencial_conway
+numero de linhas: 4096
+numero de geracoes 500
+Limite de 500 geracoes atingido.
+----------------------  SEQUENCIAL ----------------------
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5871378 -> 912474
+Tempo total: 47.945540 segundos
++++++++++++++++++++++++++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 8192
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+executavel: ./sequencial_conway
+numero de linhas: 8192
+numero de geracoes 500
+Limite de 500 geracoes atingido.
+----------------------  SEQUENCIAL ----------------------
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23482170 -> 3644428
+Tempo total: 976.587857 segundos
++++++++++++++++++++++++++++++++++++++++++++++++
+Execução feita
+-----------------------------------------------

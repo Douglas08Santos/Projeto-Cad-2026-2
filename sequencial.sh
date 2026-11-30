@@ -56,9 +56,12 @@ echo "Iniciando execução"
 
 # Fazer os teste para os tamanhos 2048 4096 8192, com 500 geracoes
 for n in 2048 4096 8192; do
+    echo "+++++++++++++++++++++++++++++++++++++++++++++++"
     echo "Executando com tamanho: $n"
     ./sequencial_conway "$n" 500
+    echo "Sequencial ($n x $n) finalizado em: $(date)"
 done
-
+echo "+++++++++++++++++++++++++++++++++++++++++++++++"
 echo "Execução feita"
+echo "Finalizado em: $(date)"
 echo "-----------------------------------------------"

@@ -125,7 +125,7 @@ long long num_vivas(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS]){
 
 int main(int argc, char const *argv[]) {
     // É matriz quadrada, o numero de linhas é o mesmo das colunas.
-    printf("Numero de argumentos: %d\n", argc);
+    // printf("Numero de argumentos: %d\n", argc);
     if (argc < 3) {
         fprintf(stderr, "Uso: %s [LINHAS] [max_geracoes] [arquivo_entrada].txt, # para arquivo como entrada\nou \
             \nUso: %s [LINHAS] [max_geracoes] # para geracao randomica do tabuleiro", argv[0], argv[0]);
@@ -142,7 +142,7 @@ int main(int argc, char const *argv[]) {
     }
     
 
-    char *labels[] = {"executavel:", "numero de linhas:", "numero de geracoes", "arquivo entrada"};
+    char *labels[] = {"Executavel:", "Numero de linhas:", "Numero de geracoes:", "Arquivo entrada:"};
     int LINHAS = atoi(argv[1]); // matriz quadrada
     int COLUNAS = atoi(argv[1]);
     int max_geracoes = (argc >= 3) ? atoi(argv[2]) : 20;
@@ -196,7 +196,7 @@ int main(int argc, char const *argv[]) {
     if (contador == max_geracoes) {
         printf("Limite de %d geracoes atingido.\n", max_geracoes);
     }
-    printf("Estado Final\n");
+    // printf("Estado Final\n");
     // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
     size_t bytes = (size_t)LINHAS * LINHAS * sizeof(int);
     printf("----------------------  SEQUENCIAL ----------------------\n");
@@ -205,7 +205,6 @@ int main(int argc, char const *argv[]) {
     );
     printf("Celulas vivas (Inicial -> Final): %lld -> %lld\n", num_vivas_inicio, num_vivas_fim);
     printf("Tempo total: %.6f segundos\n", fim - inicio);
-
 
     return 0;
 }   
