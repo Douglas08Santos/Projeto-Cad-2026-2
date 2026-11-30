@@ -1,10 +1,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
+#include <omp.h>
 
-// #define LINHAS 20
-// #define COLUNAS 20
+/**
+ * gcc sequencial_conway.c -o sequencial -fopenmp
+ * 
+ */
+void inicializar_padrao_random(int LINHAS, int COLUNAS, 
+    int tabuleiro[LINHAS][COLUNAS], unsigned int seed, double densidade){
+    
+    for (int i = 0; i < LINHAS; i++)
+    {
+        for (int j = 0; j < COLUNAS; j++)
+        {
+            double r = (double) rand() / (double) RAND_MAX;
+            tabuleiro[i][j] = (r < densidade) ? 1 : 0;
+        }
+        
+    }
+
+}
 
 void imprimir_tabuleiro(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], int contador) {
     printf("\nGeracao %d\n", contador);
@@ -94,24 +110,46 @@ int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabul
     return 1;
 }
 
+long long num_vivas(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS]){
+    long long total = 0;
+    for (int i = 0; i < LINHAS; i++)
+    {
+        for (int j = 0; j < COLUNAS; j++)
+        {
+            total += tabuleiro[i][j];
+        }
+    }
+    return total;
+}
+
 
 int main(int argc, char const *argv[]) {
     // É matriz quadrada, o numero de linhas é o mesmo das colunas.
-    if (argc < 5) {
-        fprintf(stderr, "Uso: %s <arquivo_padrao.txt> [LINHAS] [max_geracoes]\n", argv[0]);
+    printf("Numero de argumentos: %d\n", argc);
+    if (argc < 3) {
+        fprintf(stderr, "Uso: %s [LINHAS] [max_geracoes] [arquivo_entrada].txt, # para arquivo como entrada\nou \
+            \nUso: %s [LINHAS] [max_geracoes] # para geracao randomica do tabuleiro", argv[0], argv[0]);
         return EXIT_FAILURE;
     }
 
-    char *labels[] = {"arquivo entrada", "número de linhas:", "número de gerações"};
-    const char *arquivo_entrada = argv[1];
-    int LINHAS = atoi(argv[2]);
-    int COLUNAS = atoi(argv[2]);
-    int max_geracoes = (argc >= 5) ? atoi(argv[4]) : 20;
+    if (argc == 4)
+    {
+        printf("Modo: leitura de arquivo\n");
+    }else{
+        printf("Modo: gerador randomico\n");
+        printf("Seed: 42\n");
+        printf("Densidade: 0.35\n");
+    }
+    
 
-   
+    char *labels[] = {"executavel:", "numero de linhas:", "numero de geracoes", "arquivo entrada"};
+    int LINHAS = atoi(argv[1]); // matriz quadrada
+    int COLUNAS = atoi(argv[1]);
+    int max_geracoes = (argc >= 3) ? atoi(argv[2]) : 20;
+
     for (int i = 0; i < argc; i++)
     {
-        printf("%s - %s\n", labels[i], argv[i]);
+        printf("%s %s\n", labels[i], argv[i]);
     }
   
     int tabuleiro_atual[LINHAS][COLUNAS];
@@ -124,12 +162,19 @@ int main(int argc, char const *argv[]) {
         }
     }
 
-    if (!carregar_padrao(arquivo_entrada, LINHAS, COLUNAS, tabuleiro_atual)) {
-        return EXIT_FAILURE;
+    if (argc == 4)
+    {
+        const char *arquivo_entrada = argv[3];
+        if (!carregar_padrao(arquivo_entrada, LINHAS, COLUNAS, tabuleiro_atual)) {
+           return EXIT_FAILURE;
+        }
+    }else{
+        inicializar_padrao_random(LINHAS, COLUNAS, tabuleiro_atual, 42, 0.35); // topo de 35% de celulas vivas
     }
-
-    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
-
+    
+    // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
+    long long num_vivas_inicio = num_vivas(LINHAS, COLUNAS, tabuleiro_atual);
+    double inicio = omp_get_wtime();
     int contador = 0;
     for (int i = 0; i < max_geracoes; i++) {
         int flag = calcular_vida(LINHAS, COLUNAS, tabuleiro_atual, tabuleiro_seguinte);
@@ -137,8 +182,8 @@ int main(int argc, char const *argv[]) {
 
         memcpy(tabuleiro_atual, tabuleiro_seguinte, sizeof(tabuleiro_atual));
 
-        imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
-        sleep(1);
+        // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+        // sleep(1);
 
         if (flag == 0) {
             printf("\nExecucao parada: o tabuleiro nao mudou na geracao %d\n", contador);
@@ -146,9 +191,21 @@ int main(int argc, char const *argv[]) {
         }
     }
 
+    double fim = omp_get_wtime();
+    long long num_vivas_fim = num_vivas(LINHAS, COLUNAS, tabuleiro_atual);
     if (contador == max_geracoes) {
         printf("Limite de %d geracoes atingido.\n", max_geracoes);
     }
+    printf("Estado Final\n");
+    // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+    size_t bytes = (size_t)LINHAS * LINHAS * sizeof(int);
+    printf("----------------------  SEQUENCIAL ----------------------\n");
+    printf("Grade: %dx%d | Geracoes: %d | Memoria/buffer: %.6f MB (%lld bytes)\n", 
+        LINHAS, COLUNAS, max_geracoes, bytes / (1024.0 * 1024.0), bytes
+    );
+    printf("Celulas vivas (Inicial -> Final): %lld -> %lld\n", num_vivas_inicio, num_vivas_fim);
+    printf("Tempo total: %.6f segundos\n", fim - inicio);
+
 
     return 0;
-}
+}   

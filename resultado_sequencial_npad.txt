@@ -1,0 +1,12 @@
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+executavel: ./sequencial
+numero de linhas: 2048
+numero de geracoes 500
+Limite de 500 geracoes atingido.
+Estado Final
+----------------------  SEQUENCIAL ----------------------
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467708 -> 226285
+Tempo total: 106.290857 segundos
