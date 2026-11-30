@@ -8,32 +8,34 @@
  * 
  */
 void inicializar_padrao_random(int LINHAS, int COLUNAS, 
-    int tabuleiro[LINHAS][COLUNAS], unsigned int seed, double densidade){
+    int *tabuleiro, unsigned int seed, double densidade){
     
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
         {
+            size_t idx = ((size_t)(i) * (COLUNAS) + (j));
             double r = (double) rand() / (double) RAND_MAX;
-            tabuleiro[i][j] = (r < densidade) ? 1 : 0;
+            tabuleiro[idx] = (r < densidade) ? 1 : 0;
         }
         
     }
 
 }
 
-void imprimir_tabuleiro(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], int contador) {
+void imprimir_tabuleiro(int LINHAS, int COLUNAS, int *tabuleiro, int contador) {
     printf("\nGeracao %d\n", contador);
     for (int i = 0; i < LINHAS; i++) {
         for (int j = 0; j < COLUNAS; j++) {
-            printf("%c ", tabuleiro[i][j] == 0 ? '.' : 'o');
+            size_t idx = ((size_t)(i) * (COLUNAS) + (j));
+            printf("%c ", tabuleiro[idx] == 0 ? '.' : 'o');
         }
         printf("\n");
     }
     printf("\n");
 }
 
-int calcular_vizinhos(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], int linha, int coluna) {
+int calcular_vizinhos(int LINHAS, int COLUNAS, int *tabuleiro, int linha, int coluna) {
     int vizinhos_vivos = 0;
 
     for (int l = -1; l <= 1; l++) {
@@ -45,27 +47,30 @@ int calcular_vizinhos(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS], i
 
             if (nova_linha >= 0 && nova_linha < LINHAS && 
                 nova_coluna >= 0 && nova_coluna < COLUNAS) {
-                vizinhos_vivos += tabuleiro[nova_linha][nova_coluna];
+                size_t idx = ((size_t)(nova_linha) * (COLUNAS) + (nova_coluna));
+                vizinhos_vivos += tabuleiro[idx];
             }
         }
     }
     return vizinhos_vivos;
 }
 
-int calcular_vida(int LINHAS, int COLUNAS, int atual[LINHAS][COLUNAS], int proximo[LINHAS][COLUNAS]) {
+int calcular_vida(int LINHAS, int COLUNAS, int *atual, int *proximo) {
     int flag = 0;
     
+    size_t idx = (size_t) 0;
     for (int i = 0; i < LINHAS; i++) {
         for (int j = 0; j < COLUNAS; j++) {
-            int celula = atual[i][j];
+            idx = ((size_t)(i) * (COLUNAS) + (j));
+            int celula = atual[idx];
             int n_vizinhos = calcular_vizinhos(LINHAS, COLUNAS, atual, i, j);
 
             if (celula == 1) {
-                proximo[i][j] = (n_vizinhos == 2 || n_vizinhos == 3) ? 1 : 0;
+                proximo[idx] = (n_vizinhos == 2 || n_vizinhos == 3) ? 1 : 0;
             } else {
-                proximo[i][j] = (n_vizinhos == 3) ? 1 : 0;
+                proximo[idx] = (n_vizinhos == 3) ? 1 : 0;
             }
-            if (proximo[i][j] != atual[i][j]) {
+            if (proximo[idx] != atual[idx]) {
                 flag = 1;
             }
         }
@@ -77,7 +82,7 @@ int calcular_vida(int LINHAS, int COLUNAS, int atual[LINHAS][COLUNAS], int proxi
  * @brief Lê coordenadas (linha coluna) de células vivas a partir de um arquivo.
  * Ignora linhas vazias ou iniciadas com '#'.
  */
-int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS]) {
+int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int *tabuleiro) {
     FILE *arquivo = fopen(nome_arquivo, "r");
     if (arquivo == NULL) {
         perror("Erro ao abrir o arquivo de padrao");
@@ -87,7 +92,7 @@ int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabul
     char linha_txt[128];
     int lin, col;
     int num_linha = 0;
-
+    size_t idx = 0;
     while (fgets(linha_txt, sizeof(linha_txt), arquivo) != NULL) {
         num_linha++;
         
@@ -98,7 +103,8 @@ int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabul
 
         if (sscanf(linha_txt, "%d %d", &lin, &col) == 2) {
             if (lin >= 0 && lin < LINHAS && col >= 0 && col < COLUNAS) {
-                tabuleiro[lin][col] = 1;
+                idx = ((size_t)(lin) * (COLUNAS) + (col));
+                tabuleiro[idx] = 1;
             } else {
                 fprintf(stderr, "Aviso (linha %d): coordenada (%d, %d) fora dos limites (%dx%d).\n", 
                         num_linha, lin, col, LINHAS, COLUNAS);
@@ -110,13 +116,15 @@ int carregar_padrao(const char *nome_arquivo, int LINHAS, int COLUNAS, int tabul
     return 1;
 }
 
-long long num_vivas(int LINHAS, int COLUNAS, int tabuleiro[LINHAS][COLUNAS]){
+long long num_vivas(int LINHAS, int COLUNAS, int *tabuleiro){
     long long total = 0;
+    size_t idx = 0;
     for (int i = 0; i < LINHAS; i++)
     {
         for (int j = 0; j < COLUNAS; j++)
         {
-            total += tabuleiro[i][j];
+            idx = ((size_t)(i) * (COLUNAS) + (j));
+            total += tabuleiro[idx];
         }
     }
     return total;
@@ -152,27 +160,30 @@ int main(int argc, char const *argv[]) {
         printf("%s %s\n", labels[i], argv[i]);
     }
   
-    int tabuleiro_atual[LINHAS][COLUNAS];
-    int tabuleiro_seguinte[LINHAS][COLUNAS];
+    size_t total_celulas = (size_t) LINHAS * COLUNAS;
+    // calloc: preenche todos os bits/bytes com 0, malloc deixaria lixo
+    int *tabuleiro_atual = (int *) calloc(total_celulas, sizeof(int));
+    int *tabuleiro_seguinte = (int *) calloc(total_celulas, sizeof(int));
+    
 
-    for (int i = 0; i < LINHAS; i++) {
-        for (int j = 0; j < COLUNAS; j++) {
-            tabuleiro_atual[i][j] = 0;
-            tabuleiro_seguinte[i][j] = 0;
-        }
+    if (!tabuleiro_atual || !tabuleiro_seguinte) {
+        fprintf(stderr, "Erro ao alocar memoria na RAM.\n");
+        return EXIT_FAILURE;
     }
 
     if (argc == 4)
     {
         const char *arquivo_entrada = argv[3];
         if (!carregar_padrao(arquivo_entrada, LINHAS, COLUNAS, tabuleiro_atual)) {
-           return EXIT_FAILURE;
+            free(tabuleiro_atual);
+            free(tabuleiro_seguinte);
+            return EXIT_FAILURE; 
         }
     }else{
         inicializar_padrao_random(LINHAS, COLUNAS, tabuleiro_atual, 42, 0.35); // topo de 35% de celulas vivas
     }
     
-    // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
+    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
     long long num_vivas_inicio = num_vivas(LINHAS, COLUNAS, tabuleiro_atual);
     double inicio = omp_get_wtime();
     int contador = 0;
@@ -180,9 +191,12 @@ int main(int argc, char const *argv[]) {
         int flag = calcular_vida(LINHAS, COLUNAS, tabuleiro_atual, tabuleiro_seguinte);
         contador++;
 
-        memcpy(tabuleiro_atual, tabuleiro_seguinte, sizeof(tabuleiro_atual));
+        // Troca os ponteiros em O(1) em vez de usar memcpy com sizeof(ponteiro)
+        int *temp = tabuleiro_atual;
+        tabuleiro_atual = tabuleiro_seguinte;
+        tabuleiro_seguinte = temp;
 
-        // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+        imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
         // sleep(1);
 
         if (flag == 0) {
@@ -196,8 +210,8 @@ int main(int argc, char const *argv[]) {
     if (contador == max_geracoes) {
         printf("Limite de %d geracoes atingido.\n", max_geracoes);
     }
-    // printf("Estado Final\n");
-    // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+    printf("Estado Final\n");
+    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
     size_t bytes = (size_t)LINHAS * LINHAS * sizeof(int);
     printf("----------------------  SEQUENCIAL ----------------------\n");
     printf("Grade: %dx%d | Geracoes: %d | Memoria/buffer: %.6f MB (%lld bytes)\n", 
