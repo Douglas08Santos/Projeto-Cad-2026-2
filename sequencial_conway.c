@@ -180,7 +180,7 @@ int main(int argc, char const *argv[]) {
         inicializar_padrao_random(LINHAS, COLUNAS, tabuleiro_atual, 42, 0.35); // topo de 35% de celulas vivas
     }
     
-    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
+    //imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
     long long num_vivas_inicio = num_vivas(LINHAS, COLUNAS, tabuleiro_atual);
     double inicio = omp_get_wtime();
     int contador = 0;
@@ -193,7 +193,7 @@ int main(int argc, char const *argv[]) {
         tabuleiro_atual = tabuleiro_seguinte;
         tabuleiro_seguinte = temp;
 
-        imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+        //imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
         // sleep(1);
 
         if (flag == 0) {
@@ -207,8 +207,8 @@ int main(int argc, char const *argv[]) {
     if (contador == max_geracoes) {
         printf("Limite de %d geracoes atingido.\n", max_geracoes);
     }
-    printf("Estado Final\n");
-    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
+    //printf("Estado Final\n");
+    //imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, contador);
     size_t bytes = (size_t)LINHAS * LINHAS * sizeof(int);
     printf("----------------------  SEQUENCIAL ----------------------\n");
     printf("Grade: %dx%d | Geracoes: %d | Memoria/buffer: %.6f MB (%lld bytes)\n", 

@@ -1,7 +1,8 @@
 -----------------------------------------------
 CONWAY - SEQUENCIAL
-Nó de execução: r2n00.npad.internal
-Data: seg nov 30 13:11:52 -03 2026
+Nó de execução: r2n17.npad.internal
+Data: seg nov 30 17:04:57 -03 2026
+-----------------------------------------------
 Sucesso na compilação
 Iniciando execução
 +++++++++++++++++++++++++++++++++++++++++++++++
@@ -15,36 +16,38 @@ Numero de geracoes: 500
 Limite de 500 geracoes atingido.
 ----------------------  SEQUENCIAL ----------------------
 Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
-Celulas vivas (Inicial -> Final): 1467708 -> 226285
-Tempo total: 11.639297 segundos
-+++++++++++++++++++++++++++++++++++++++++++++++
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 6.997116 segundos
+Sequencial (2048 x 2048) finalizado em: seg nov 30 17:05:05 -03 2026
 +++++++++++++++++++++++++++++++++++++++++++++++
 Executando com tamanho: 4096
 Modo: gerador randomico
 Seed: 42
 Densidade: 0.35
-executavel: ./sequencial_conway
-numero de linhas: 4096
-numero de geracoes 500
+Executavel: ./sequencial_conway
+Numero de linhas: 4096
+Numero de geracoes: 500
 Limite de 500 geracoes atingido.
 ----------------------  SEQUENCIAL ----------------------
 Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer: 64.000000 MB (67108864 bytes)
-Celulas vivas (Inicial -> Final): 5871378 -> 912474
-Tempo total: 47.945540 segundos
-+++++++++++++++++++++++++++++++++++++++++++++++
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 29.201055 segundos
+Sequencial (4096 x 4096) finalizado em: seg nov 30 17:05:34 -03 2026
 +++++++++++++++++++++++++++++++++++++++++++++++
 Executando com tamanho: 8192
 Modo: gerador randomico
 Seed: 42
 Densidade: 0.35
-executavel: ./sequencial_conway
-numero de linhas: 8192
-numero de geracoes 500
+Executavel: ./sequencial_conway
+Numero de linhas: 8192
+Numero de geracoes: 500
 Limite de 500 geracoes atingido.
 ----------------------  SEQUENCIAL ----------------------
 Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer: 256.000000 MB (268435456 bytes)
-Celulas vivas (Inicial -> Final): 23482170 -> 3644428
-Tempo total: 976.587857 segundos
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 107.007259 segundos
+Sequencial (8192 x 8192) finalizado em: seg nov 30 17:07:22 -03 2026
 +++++++++++++++++++++++++++++++++++++++++++++++
 Execução feita
+Finalizado em: seg nov 30 17:07:22 -03 2026
 -----------------------------------------------
