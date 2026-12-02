@@ -1,0 +1,59 @@
+-----------------------------------------------
+CONWAY - OPENMP GPU
+Nó de execução: gpunode2.npad.internal
+Data: qua dez  2 11:36:39 -03 2026
+-----------------------------------------------
+Sucesso na compilação
+Iniciando execução
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 2048
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+Executavel: ./gpu_conway
+Numero de linhas: 2048
+Numero de geracoes: 500
+Dispositivos disponiveis: 1 (usando dispositivo 0)
+Limite de 500 geracoes atingido.
+----------------------  OPENMP GPU ----------------------
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo somente GPU: 0.063015 segundos
+Tempo total (com transferência CPU <-> GPU): 0.281243 segundos
+OpenMP GPU (2048 x 2048) finalizado em: qua dez  2 11:36:40 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 4096
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+Executavel: ./gpu_conway
+Numero de linhas: 4096
+Numero de geracoes: 500
+Dispositivos disponiveis: 1 (usando dispositivo 0)
+Limite de 500 geracoes atingido.
+----------------------  OPENMP GPU ----------------------
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo somente GPU: 0.207161 segundos
+Tempo total (com transferência CPU <-> GPU): 0.437059 segundos
+OpenMP GPU (4096 x 4096) finalizado em: qua dez  2 11:36:41 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando com tamanho: 8192
+Modo: gerador randomico
+Seed: 42
+Densidade: 0.35
+Executavel: ./gpu_conway
+Numero de linhas: 8192
+Numero de geracoes: 500
+Dispositivos disponiveis: 1 (usando dispositivo 0)
+Limite de 500 geracoes atingido.
+----------------------  OPENMP GPU ----------------------
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo somente GPU: 0.756480 segundos
+Tempo total (com transferência CPU <-> GPU): 1.009483 segundos
+OpenMP GPU (8192 x 8192) finalizado em: qua dez  2 11:36:43 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Execução feita
+Finalizado em: qua dez  2 11:36:43 -03 2026
+-----------------------------------------------

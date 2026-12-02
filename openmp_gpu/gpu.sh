@@ -16,7 +16,8 @@ echo "Nó de execução: $(hostname)"
 echo "Data: $(date)"
 echo "-----------------------------------------------"
 
-module load nvhpc
+# Carrega o NVIDIA HPC SDK
+module load compilers/nvidia/nvhpc/24.11
 
 nvc -O3 -mp=gpu -gpu=cc80 gpu_conway.c -o gpu_conway
 

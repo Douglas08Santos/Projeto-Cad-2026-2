@@ -71,14 +71,13 @@ int calcular_vida(int LINHAS, int COLUNAS, int *atual, int *proximo) {
             int celula = atual[idx];
             int n_vizinhos = calcular_vizinhos(LINHAS, COLUNAS, atual, i, j);
 
-            int novo_estado;
             if (celula == 1) {
                 proximo[idx] = (n_vizinhos == 2 || n_vizinhos == 3) ? 1 : 0;
             } else {
                 proximo[idx] = (n_vizinhos == 3) ? 1 : 0;
             }
-            proximo[idx] = novo_estado;
-            if (novo_estado != celula) {
+
+            if (proximo[idx] != celula) {
                 flag = 1;
             }
         }
@@ -193,7 +192,7 @@ int main(int argc, char const *argv[]) {
         inicializar_padrao_random(LINHAS, COLUNAS, tabuleiro_atual, 42, 0.35); // topo de 35% de celulas vivas
     }
     
-    imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
+    // imprimir_tabuleiro(LINHAS, COLUNAS, tabuleiro_atual, 0);
     long long num_vivas_inicio = num_vivas(LINHAS, COLUNAS, tabuleiro_atual);
 
     // Ids da gpu
