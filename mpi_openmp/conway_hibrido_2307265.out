@@ -1,0 +1,667 @@
+-----------------------------------------------
+CONWAY - HIBRIDO (MPI + OpenMP - Memoria Compartilhada)
+No de execucao: r2n54.npad.internal
+Data: ter dez  1 20:15:51 -03 2026
+-----------------------------------------------
+Sucesso na compilacao
+Iniciando execucoes experimentais...
+===============================================
+GRADE: 2048x2048 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=1 | OpenMP=4 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 4 | Total cores: 4
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 1.473987 segundos
+Tempo computacao (medio): 1.473743 segundos
+Tempo comunicacao MPI (medio): 0.000202 segundos (0.01%)
+Finalizado em: ter dez  1 20:15:53 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=2 | OpenMP=2 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 2 | Total cores: 4
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 1.657686 segundos
+Tempo computacao (medio): 1.549157 segundos
+Tempo comunicacao MPI (medio): 0.108495 segundos (6.54%)
+Finalizado em: ter dez  1 20:15:55 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=4 | OpenMP=1 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 1 | Total cores: 4
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 1.479404 segundos
+Tempo computacao (medio): 1.461794 segundos
+Tempo comunicacao MPI (medio): 0.017554 segundos (1.19%)
+Finalizado em: ter dez  1 20:15:57 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=1 | OpenMP=8 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 8 | Total cores: 8
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.752223 segundos
+Tempo computacao (medio): 0.752012 segundos
+Tempo comunicacao MPI (medio): 0.000191 segundos (0.03%)
+Finalizado em: ter dez  1 20:15:59 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=2 | OpenMP=4 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 4 | Total cores: 8
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.763308 segundos
+Tempo computacao (medio): 0.750944 segundos
+Tempo comunicacao MPI (medio): 0.012342 segundos (1.62%)
+Finalizado em: ter dez  1 20:16:00 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=4 | OpenMP=2 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 2 | Total cores: 8
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.753317 segundos
+Tempo computacao (medio): 0.742220 segundos
+Tempo comunicacao MPI (medio): 0.011049 segundos (1.47%)
+Finalizado em: ter dez  1 20:16:01 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=8 | OpenMP=1 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 1 | Total cores: 8
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.766085 segundos
+Tempo computacao (medio): 0.749024 segundos
+Tempo comunicacao MPI (medio): 0.017025 segundos (2.22%)
+Finalizado em: ter dez  1 20:16:03 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=1 | OpenMP=16 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 16 | Total cores: 16
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.379017 segundos
+Tempo computacao (medio): 0.378867 segundos
+Tempo comunicacao MPI (medio): 0.000131 segundos (0.03%)
+Finalizado em: ter dez  1 20:16:04 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=2 | OpenMP=8 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 8 | Total cores: 16
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.425208 segundos
+Tempo computacao (medio): 0.396515 segundos
+Tempo comunicacao MPI (medio): 0.028674 segundos (6.74%)
+Finalizado em: ter dez  1 20:16:04 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=4 | OpenMP=4 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 4 | Total cores: 16
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.382754 segundos
+Tempo computacao (medio): 0.374576 segundos
+Tempo comunicacao MPI (medio): 0.008144 segundos (2.13%)
+Finalizado em: ter dez  1 20:16:05 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=8 | OpenMP=2 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 2 | Total cores: 16
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.388289 segundos
+Tempo computacao (medio): 0.376922 segundos
+Tempo comunicacao MPI (medio): 0.011347 segundos (2.92%)
+Finalizado em: ter dez  1 20:16:06 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=16 | OpenMP=1 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 1 | Total cores: 16
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.467172 segundos
+Tempo computacao (medio): 0.378800 segundos
+Tempo comunicacao MPI (medio): 0.088331 segundos (18.91%)
+Finalizado em: ter dez  1 20:16:07 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=1 | OpenMP=32 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 32 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.192525 segundos
+Tempo computacao (medio): 0.192387 segundos
+Tempo comunicacao MPI (medio): 0.000118 segundos (0.06%)
+Finalizado em: ter dez  1 20:16:08 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=2 | OpenMP=16 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 16 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.197152 segundos
+Tempo computacao (medio): 0.191311 segundos
+Tempo comunicacao MPI (medio): 0.005821 segundos (2.95%)
+Finalizado em: ter dez  1 20:16:09 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=4 | OpenMP=8 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 8 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.219808 segundos
+Tempo computacao (medio): 0.196543 segundos
+Tempo comunicacao MPI (medio): 0.023235 segundos (10.57%)
+Finalizado em: ter dez  1 20:16:10 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=8 | OpenMP=4 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 4 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.200716 segundos
+Tempo computacao (medio): 0.189848 segundos
+Tempo comunicacao MPI (medio): 0.010844 segundos (5.40%)
+Finalizado em: ter dez  1 20:16:10 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=16 | OpenMP=2 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 2 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.263837 segundos
+Tempo computacao (medio): 0.192588 segundos
+Tempo comunicacao MPI (medio): 0.071223 segundos (27.00%)
+Finalizado em: ter dez  1 20:16:11 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | MPI=32 | OpenMP=1 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 32 | Threads OpenMP/proc: 1 | Total cores: 32
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer global: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Tempo total: 0.192953 segundos
+Tempo computacao (medio): 0.178411 segundos
+Tempo comunicacao MPI (medio): 0.014497 segundos (7.51%)
+Finalizado em: ter dez  1 20:16:12 -03 2026
+===============================================
+GRADE: 4096x4096 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=1 | OpenMP=4 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 4 | Total cores: 4
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 5.811880 segundos
+Tempo computacao (medio): 5.811539 segundos
+Tempo comunicacao MPI (medio): 0.000304 segundos (0.01%)
+Finalizado em: ter dez  1 20:16:19 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=2 | OpenMP=2 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 2 | Total cores: 4
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 5.818673 segundos
+Tempo computacao (medio): 5.803474 segundos
+Tempo comunicacao MPI (medio): 0.015157 segundos (0.26%)
+Finalizado em: ter dez  1 20:16:25 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=4 | OpenMP=1 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 1 | Total cores: 4
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 5.937052 segundos
+Tempo computacao (medio): 5.827870 segundos
+Tempo comunicacao MPI (medio): 0.109105 segundos (1.84%)
+Finalizado em: ter dez  1 20:16:32 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=1 | OpenMP=8 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 8 | Total cores: 8
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 2.915562 segundos
+Tempo computacao (medio): 2.915255 segundos
+Tempo comunicacao MPI (medio): 0.000272 segundos (0.01%)
+Finalizado em: ter dez  1 20:16:36 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=2 | OpenMP=4 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 4 | Total cores: 8
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 3.053183 segundos
+Tempo computacao (medio): 2.981738 segundos
+Tempo comunicacao MPI (medio): 0.071411 segundos (2.34%)
+Finalizado em: ter dez  1 20:16:39 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=4 | OpenMP=2 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 2 | Total cores: 8
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 2.955151 segundos
+Tempo computacao (medio): 2.925989 segundos
+Tempo comunicacao MPI (medio): 0.029093 segundos (0.98%)
+Finalizado em: ter dez  1 20:16:43 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=8 | OpenMP=1 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 1 | Total cores: 8
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 2.954849 segundos
+Tempo computacao (medio): 2.919223 segundos
+Tempo comunicacao MPI (medio): 0.035559 segundos (1.20%)
+Finalizado em: ter dez  1 20:16:46 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=1 | OpenMP=16 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 16 | Total cores: 16
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 1.513261 segundos
+Tempo computacao (medio): 1.513011 segundos
+Tempo comunicacao MPI (medio): 0.000218 segundos (0.01%)
+Finalizado em: ter dez  1 20:16:49 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=2 | OpenMP=8 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 8 | Total cores: 16
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 1.544460 segundos
+Tempo computacao (medio): 1.525259 segundos
+Tempo comunicacao MPI (medio): 0.019145 segundos (1.24%)
+Finalizado em: ter dez  1 20:16:51 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=4 | OpenMP=4 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 4 | Total cores: 16
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 1.551732 segundos
+Tempo computacao (medio): 1.523455 segundos
+Tempo comunicacao MPI (medio): 0.028185 segundos (1.82%)
+Finalizado em: ter dez  1 20:16:53 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=8 | OpenMP=2 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 2 | Total cores: 16
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 1.617896 segundos
+Tempo computacao (medio): 1.538281 segundos
+Tempo comunicacao MPI (medio): 0.079545 segundos (4.92%)
+Finalizado em: ter dez  1 20:16:55 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=16 | OpenMP=1 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 1 | Total cores: 16
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 1.681346 segundos
+Tempo computacao (medio): 1.540515 segundos
+Tempo comunicacao MPI (medio): 0.140726 segundos (8.37%)
+Finalizado em: ter dez  1 20:16:58 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=1 | OpenMP=32 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 32 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.749859 segundos
+Tempo computacao (medio): 0.749695 segundos
+Tempo comunicacao MPI (medio): 0.000143 segundos (0.02%)
+Finalizado em: ter dez  1 20:16:59 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=2 | OpenMP=16 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 16 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.753275 segundos
+Tempo computacao (medio): 0.739117 segundos
+Tempo comunicacao MPI (medio): 0.014134 segundos (1.88%)
+Finalizado em: ter dez  1 20:17:01 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=4 | OpenMP=8 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 8 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.769607 segundos
+Tempo computacao (medio): 0.745144 segundos
+Tempo comunicacao MPI (medio): 0.024368 segundos (3.17%)
+Finalizado em: ter dez  1 20:17:02 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=8 | OpenMP=4 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 4 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.776512 segundos
+Tempo computacao (medio): 0.747952 segundos
+Tempo comunicacao MPI (medio): 0.028516 segundos (3.67%)
+Finalizado em: ter dez  1 20:17:03 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=16 | OpenMP=2 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 2 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.776566 segundos
+Tempo computacao (medio): 0.746232 segundos
+Tempo comunicacao MPI (medio): 0.030295 segundos (3.90%)
+Finalizado em: ter dez  1 20:17:05 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | MPI=32 | OpenMP=1 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 32 | Threads OpenMP/proc: 1 | Total cores: 32
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer global: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Tempo total: 0.799675 segundos
+Tempo computacao (medio): 0.749807 segundos
+Tempo comunicacao MPI (medio): 0.049774 segundos (6.22%)
+Finalizado em: ter dez  1 20:17:07 -03 2026
+===============================================
+GRADE: 8192x8192 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=1 | OpenMP=4 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 4 | Total cores: 4
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 23.564551 segundos
+Tempo computacao (medio): 23.563709 segundos
+Tempo comunicacao MPI (medio): 0.000716 segundos (0.00%)
+Finalizado em: ter dez  1 20:17:32 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=2 | OpenMP=2 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 2 | Total cores: 4
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 23.431621 segundos
+Tempo computacao (medio): 23.397866 segundos
+Tempo comunicacao MPI (medio): 0.033611 segundos (0.14%)
+Finalizado em: ter dez  1 20:17:56 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=4 | OpenMP=1 (Total=4 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 1 | Total cores: 4
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 23.490098 segundos
+Tempo computacao (medio): 23.401864 segundos
+Tempo comunicacao MPI (medio): 0.088089 segundos (0.38%)
+Finalizado em: ter dez  1 20:18:21 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=1 | OpenMP=8 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 8 | Total cores: 8
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 11.779233 segundos
+Tempo computacao (medio): 11.778267 segundos
+Tempo comunicacao MPI (medio): 0.000820 segundos (0.01%)
+Finalizado em: ter dez  1 20:18:33 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=2 | OpenMP=4 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 4 | Total cores: 8
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 11.769431 segundos
+Tempo computacao (medio): 11.746363 segundos
+Tempo comunicacao MPI (medio): 0.022954 segundos (0.20%)
+Finalizado em: ter dez  1 20:18:46 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=4 | OpenMP=2 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 2 | Total cores: 8
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 11.829983 segundos
+Tempo computacao (medio): 11.761704 segundos
+Tempo comunicacao MPI (medio): 0.068175 segundos (0.58%)
+Finalizado em: ter dez  1 20:18:59 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=8 | OpenMP=1 (Total=8 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 1 | Total cores: 8
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 11.826600 segundos
+Tempo computacao (medio): 11.750632 segundos
+Tempo comunicacao MPI (medio): 0.075904 segundos (0.64%)
+Finalizado em: ter dez  1 20:19:12 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=1 | OpenMP=16 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 16 | Total cores: 16
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 9.267266 segundos
+Tempo computacao (medio): 9.266853 segundos
+Tempo comunicacao MPI (medio): 0.000371 segundos (0.00%)
+Finalizado em: ter dez  1 20:19:23 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=2 | OpenMP=8 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 8 | Total cores: 16
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 9.299789 segundos
+Tempo computacao (medio): 9.252871 segundos
+Tempo comunicacao MPI (medio): 0.046876 segundos (0.50%)
+Finalizado em: ter dez  1 20:19:33 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=4 | OpenMP=4 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 4 | Total cores: 16
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 9.335737 segundos
+Tempo computacao (medio): 9.258464 segundos
+Tempo comunicacao MPI (medio): 0.077174 segundos (0.83%)
+Finalizado em: ter dez  1 20:19:43 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=8 | OpenMP=2 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 2 | Total cores: 16
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 9.368747 segundos
+Tempo computacao (medio): 9.247070 segundos
+Tempo comunicacao MPI (medio): 0.121605 segundos (1.30%)
+Finalizado em: ter dez  1 20:19:54 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=16 | OpenMP=1 (Total=16 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 1 | Total cores: 16
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 9.417862 segundos
+Tempo computacao (medio): 9.221941 segundos
+Tempo comunicacao MPI (medio): 0.195828 segundos (2.08%)
+Finalizado em: ter dez  1 20:20:05 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=1 | OpenMP=32 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 1 | Threads OpenMP/proc: 32 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.699592 segundos
+Tempo computacao (medio): 4.699259 segundos
+Tempo comunicacao MPI (medio): 0.000299 segundos (0.01%)
+Finalizado em: ter dez  1 20:20:10 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=2 | OpenMP=16 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 2 | Threads OpenMP/proc: 16 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.148325 segundos
+Tempo computacao (medio): 4.114559 segundos
+Tempo comunicacao MPI (medio): 0.033722 segundos (0.81%)
+Finalizado em: ter dez  1 20:20:16 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=4 | OpenMP=8 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 4 | Threads OpenMP/proc: 8 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.154060 segundos
+Tempo computacao (medio): 4.097856 segundos
+Tempo comunicacao MPI (medio): 0.056101 segundos (1.35%)
+Finalizado em: ter dez  1 20:20:21 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=8 | OpenMP=4 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 8 | Threads OpenMP/proc: 4 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.172332 segundos
+Tempo computacao (medio): 4.092764 segundos
+Tempo comunicacao MPI (medio): 0.079494 segundos (1.91%)
+Finalizado em: ter dez  1 20:20:26 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=16 | OpenMP=2 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 16 | Threads OpenMP/proc: 2 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.193214 segundos
+Tempo computacao (medio): 4.073381 segundos
+Tempo comunicacao MPI (medio): 0.119735 segundos (2.86%)
+Finalizado em: ter dez  1 20:20:32 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | MPI=32 | OpenMP=1 (Total=32 cores)
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Limite de 500 geracoes atingido.
+------------------ HIBRIDO (MPI + OpenMP) ------------------
+Processos MPI: 32 | Threads OpenMP/proc: 1 | Total cores: 32
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer global: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Tempo total: 4.264377 segundos
+Tempo computacao (medio): 4.080178 segundos
+Tempo comunicacao MPI (medio): 0.184078 segundos (4.32%)
+Finalizado em: ter dez  1 20:20:37 -03 2026
+===============================================
+Todas as execucoes concluidas em: ter dez  1 20:20:37 -03 2026
+-----------------------------------------------
