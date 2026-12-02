@@ -219,6 +219,7 @@ int main(int argc, char const *argv[]) {
     }
     
     // Copia o tabuleiro inicial para a VRAM
+    // (..., 0, 0, ...) Deslocamento em bytes no destion e na origem
     omp_target_memcpy(d_atual, tabuleiro_atual, bytes, 0, 0, dev_id, host_id);
 
     // Marcação do tempo no kernel
