@@ -1,0 +1,121 @@
+-----------------------------------------------
+CONWAY - CUDA
+Nó de execução: gpunode2.npad.internal
+Data: qua dez  2 21:31:52 -03 2026
+-----------------------------------------------
+Módulo carregado: compilers/nvidia/nvhpc
+Diretório: /home/gsdvlira/Projeto-Cad-2026-2/cuda
+Arquivos: conway_cuda_2310219.err
+conway_cuda_2310219.out
+cuda_conway.cu
+cuda.sh
+extrair_csv.py
+gerar_graficos.py
+visualizar.py
+nvcc: /opt/npad/shared/compilers/nvidia_hpc_sdk/24.11/Linux_x86_64/24.11/compilers/bin/nvcc
+nvc++: /opt/npad/shared/compilers/nvidia_hpc_sdk/24.11/Linux_x86_64/24.11/compilers/bin/nvc++
+Compilando cuda_conway com nvcc (Build cuda_12.6.r12.6/compiler.34841621_0)
+Compilando cuda_conway_sh com nvcc (Build cuda_12.6.r12.6/compiler.34841621_0)
+Sucesso na compilação
+Iniciando execuções experimentais...
+===============================================
+GRADE: 2048x2048 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | CUDA memória global
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria global) ----------------------
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Bloco: 32x8 threads | Grid: 64x256 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.027415 segundos
+Tempo total (com transferência CPU <-> GPU): 0.047406 segundos
+Finalizado em: qua dez  2 21:31:58 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=2048x2048 | CUDA memória compartilhada
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria compartilhada) ----------------------
+Grade: 2048x2048 | Geracoes: 500 | Memoria/buffer: 16.000000 MB (16777216 bytes)
+Celulas vivas (Inicial -> Final): 1467898 -> 224217
+Bloco: 32x8 threads | Grid: 64x256 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.038159 segundos
+Tempo total (com transferência CPU <-> GPU): 0.058484 segundos
+Finalizado em: qua dez  2 21:31:58 -03 2026
+===============================================
+GRADE: 4096x4096 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | CUDA memória global
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria global) ----------------------
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Bloco: 32x8 threads | Grid: 128x512 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.125656 segundos
+Tempo total (com transferência CPU <-> GPU): 0.160039 segundos
+Finalizado em: qua dez  2 21:31:59 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=4096x4096 | CUDA memória compartilhada
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria compartilhada) ----------------------
+Grade: 4096x4096 | Geracoes: 500 | Memoria/buffer: 64.000000 MB (67108864 bytes)
+Celulas vivas (Inicial -> Final): 5874980 -> 905735
+Bloco: 32x8 threads | Grid: 128x512 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.157093 segundos
+Tempo total (com transferência CPU <-> GPU): 0.188984 segundos
+Finalizado em: qua dez  2 21:32:00 -03 2026
+===============================================
+GRADE: 8192x8192 (500 geracoes)
+===============================================
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | CUDA memória global
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria global) ----------------------
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Bloco: 32x8 threads | Grid: 256x1024 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.466812 segundos
+Tempo total (com transferência CPU <-> GPU): 0.531667 segundos
+Finalizado em: qua dez  2 21:32:02 -03 2026
++++++++++++++++++++++++++++++++++++++++++++++++
+Executando: Grade=8192x8192 | CUDA memória compartilhada
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Limite de 500 geracoes atingido.
+---------------------- CUDA GPU (memoria compartilhada) ----------------------
+Grade: 8192x8192 | Geracoes: 500 | Memoria/buffer: 256.000000 MB (268435456 bytes)
+Celulas vivas (Inicial -> Final): 23492457 -> 3630303
+Bloco: 32x8 threads | Grid: 256x1024 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.612019 segundos
+Tempo total (com transferência CPU <-> GPU): 0.679078 segundos
+Finalizado em: qua dez  2 21:32:04 -03 2026
+===============================================
+ESTADOS PARA VIDEO: 256x256 | 1440 geracoes | passo 1 | padrao: randomico
+Arquivo: estados_256x256_g1440_p1.bin
+===============================================
+Modo: gerador randomico (Seed: 42 | Densidade: 0.35)
+Dispositivos disponiveis: 1 (usando dispositivo 0: NVIDIA A100-SXM4-80GB)
+Salvando estados em 'estados_256x256_g1440_p1.bin' (passo 1). Atencao: o tempo total inclui a gravacao.
+Estados salvos: 1441 frames em 'estados_256x256_g1440_p1.bin' (90.06 MB)
+Limite de 1440 geracoes atingido.
+---------------------- CUDA GPU (memoria global, com gravacao de estados) ----------------------
+Grade: 256x256 | Geracoes: 1440 | Memoria/buffer: 0.250000 MB (262144 bytes)
+Celulas vivas (Inicial -> Final): 23048 -> 2524
+Bloco: 32x8 threads | Grid: 8x32 blocos | GPU: NVIDIA A100-SXM4-80GB
+Tempo somente GPU: 0.010694 segundos
+Tempo total (com transferência CPU <-> GPU): 0.380969 segundos
++++++++++++++++++++++++++++++++++++++++++++++++
+-rw-r--r-- 1 gsdvlira imd1116 91M dez  2 21:32 estados_256x256_g1440_p1.bin
+Execução feita
+Finalizado em: qua dez  2 21:32:05 -03 2026
+-----------------------------------------------

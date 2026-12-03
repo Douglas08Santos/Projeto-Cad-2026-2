@@ -1,0 +1,13 @@
+implementacao,grade_linhas,grade_colunas,geracoes,memoria_mb,vivas_inicial,vivas_final,tempo_kernel_s,tempo_total_s,arquivo_origem
+cuda_global,2048,2048,500,16.0,1467898,224217,0.027415,0.047406,conway_cuda_2310219.out
+cuda_shared,2048,2048,500,16.0,1467898,224217,0.038159,0.058484,conway_cuda_2310219.out
+openmp_gpu,2048,2048,500,16.0,1467898,224217,0.063015,0.281243,../openmp_gpu/resultado_gpu_npad.txt
+sequencial,2048,2048,500,16.0,1467898,224217,,6.997116,../sequencial/resultado_sequencial_npad.txt
+cuda_global,4096,4096,500,64.0,5874980,905735,0.125656,0.160039,conway_cuda_2310219.out
+cuda_shared,4096,4096,500,64.0,5874980,905735,0.157093,0.188984,conway_cuda_2310219.out
+openmp_gpu,4096,4096,500,64.0,5874980,905735,0.207161,0.437059,../openmp_gpu/resultado_gpu_npad.txt
+sequencial,4096,4096,500,64.0,5874980,905735,,29.201055,../sequencial/resultado_sequencial_npad.txt
+cuda_global,8192,8192,500,256.0,23492457,3630303,0.466812,0.531667,conway_cuda_2310219.out
+cuda_shared,8192,8192,500,256.0,23492457,3630303,0.612019,0.679078,conway_cuda_2310219.out
+openmp_gpu,8192,8192,500,256.0,23492457,3630303,0.75648,1.009483,../openmp_gpu/resultado_gpu_npad.txt
+sequencial,8192,8192,500,256.0,23492457,3630303,,107.007259,../sequencial/resultado_sequencial_npad.txt
