@@ -30,10 +30,10 @@ echo "Sucesso na compilação"
 # Execução
 echo "Iniciando execução"
 
-for n in 2048 4096 8192; do
+for n in 2048 4096 8192 16384; do
     echo "+++++++++++++++++++++++++++++++++++++++++++++++"
     echo "Executando com tamanho: $n"
-    ./gpu_conway "$n" 500
+    ./gpu_conway "$n" 1000
     echo "OpenMP GPU ($n x $n) finalizado em: $(date)"
 done
 echo "+++++++++++++++++++++++++++++++++++++++++++++++"
